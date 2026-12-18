@@ -1,0 +1,62 @@
+{% extends 'etudiants/base.html' %} {% block title %}Détails du cours{% endblock %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h2 fw-bold mb-4">Fiche du cours</h1>
+
+    <div class="card">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold">{{ cours.code }} : {{ cours.titre }}</h2>
+
+        <hr />
+
+        <dl class="row">
+          <dt class="col-sm-4">Code</dt>
+          <dd class="col-sm-8">{{ cours.code }}</dd>
+
+          <dt class="col-sm-4">Titre</dt>
+          <dd class="col-sm-8">{{ cours.titre }}</dd>
+
+          <dt class="col-sm-4">Programme</dt>
+          <dd class="col-sm-8">{{ cours.programme.nom }}</dd>
+
+          <dt class="col-sm-4">Capacité</dt>
+          <dd class="col-sm-8">{{ cours.capacite }}</dd>
+
+          <dt class="col-sm-4">Places restantes</dt>
+          <dd class="col-sm-8">{{ cours.places_restantes }}</dd>
+        </dl>
+
+        <hr />
+
+        <div class="d-flex flex-wrap gap-2">
+          {% if user.is_staff %}
+
+          <a href="{% url 'cours_update' cours.pk %}" class="btn btn-primary"> Modifier </a>
+
+          <a href="{% url 'cours_delete' cours.pk %}" class="btn btn-outline-danger"> Supprimer </a>
+
+          {% else %} {% if deja_inscrit %}
+          <span class="badge bg-success align-self-center"> Déjà inscrit </span>
+
+          {% elif cours.places_restantes > 0 %}
+
+          <form method="post" action="{% url 'inscrire_cours' cours.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">S'inscrire à ce cours</button>
+          </form>
+
+          {% else %}
+          <span class="badge bg-danger align-self-center"> Cours complet </span>
+          {% endif %}
+
+          <a href="{% url 'mes_inscriptions' %}" class="btn btn-outline-secondary"> Mes inscriptions </a>
+
+          {% endif %}
+
+          <a href="{% url 'liste_cours' %}" class="btn btn-outline-secondary"> Retour aux cours </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+
+# Environnement virtuel
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Bases de données locales
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
+
+# Variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Fichiers statiques générés
+staticfiles/
+
+# Éditeur
+.vscode/
+
+# Fichiers temporaires
+*.log
+.DS_Store
+Thumbs.db
+
+# Vidéos locales
+*.mp4

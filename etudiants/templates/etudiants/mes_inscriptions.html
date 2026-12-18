@@ -1,0 +1,90 @@
+
+{% extends 'etudiants/base.html' %}
+
+{% block title %}Mes inscriptions{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 fw-bold">Mes inscriptions</h1>
+        <p class="text-secondary">
+            Consultez et gérez vos inscriptions aux cours.
+        </p>
+    </div>
+
+    <a href="{% url 'liste_cours' %}"
+       class="btn btn-primary">
+        Parcourir les cours
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th class="ps-4">Code</th>
+                        <th>Cours</th>
+                        <th>Programme</th>
+                        <th>Date d'inscription</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for inscription in inscriptions %}
+                    <tr>
+                        <td class="ps-4 fw-semibold">
+                            {{ inscription.cours.code }}
+                        </td>
+
+                        <td>
+                            {{ inscription.cours.titre }}
+                        </td>
+
+                        <td>
+                            {{ inscription.cours.programme.nom }}
+                        </td>
+
+                        <td>
+                            {{ inscription.date_inscription|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td class="text-end pe-4">
+                            <form
+                                method="post"
+                                action="{% url 'annuler_inscription' inscription.pk %}"
+                                class="d-inline"
+                            >
+                                {% csrf_token %}
+                                <button
+                                    type="submit"
+                                    class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Annuler cette inscription ?');"
+                                >
+                                    Annuler
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            Vous n'avez aucune inscription pour le moment.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
