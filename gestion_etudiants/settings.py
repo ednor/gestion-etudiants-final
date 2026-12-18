@@ -7,14 +7,14 @@ from django.core.exceptions import ImproperlyConfigured
 
 
 # ==========================================
-# CHEMINS
+# CHEMINS DU PROJET
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # ==========================================
-# SÉCURITÉ
+# SÉCURITÉ ET ENVIRONNEMENT
 # ==========================================
 
 DEBUG = os.environ.get(
@@ -22,8 +22,6 @@ DEBUG = os.environ.get(
 ).strip().lower() in ("true", "1", "yes")
 
 
-# En local, générer une clé temporaire.
-# En production, imposer une variable d'environnement.
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 
 if not SECRET_KEY:
@@ -35,7 +33,6 @@ if not SECRET_KEY:
         )
 
 
-# Domaines autorisés
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
@@ -46,11 +43,24 @@ ALLOWED_HOSTS = [
 ]
 
 
-# HTTPS en production
+# Cookies sécurisés en production
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+
+# Headers de sécurité
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
+
+# PythonAnywhere gère la redirection HTTPS
+SECURE_SSL_REDIRECT = False
+
+# Pas de HSTS pendant cette phase
+SECURE_HSTS_SECONDS = 0
+
+# Réglages supplémentaires
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 
 # ==========================================
@@ -69,7 +79,7 @@ INSTALLED_APPS = [
 
 
 # ==========================================
-# MIDDLEWARES
+# MIDDLEWARE
 # ==========================================
 
 MIDDLEWARE = [
@@ -115,7 +125,7 @@ WSGI_APPLICATION = "gestion_etudiants.wsgi.application"
 
 
 # ==========================================
-# BASE DE DONNÉES : SQLITE
+# BASE DE DONNÉES SQLITE
 # ==========================================
 
 DATABASES = {
@@ -162,7 +172,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # ==========================================
-# LANGUE ET FUSEAU HORAIRE
+# LOCALISATION
 # ==========================================
 
 LANGUAGE_CODE = "fr"
@@ -183,7 +193,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # ==========================================
-# IDENTIFIANTS ET REDIRECTIONS
+# AUTHENTIFICATION
 # ==========================================
 
 LOGIN_URL = "connexion"
@@ -194,16 +204,24 @@ LOGOUT_REDIRECT_URL = "connexion"
 
 
 # ==========================================
-# EMAIL
+# E-MAILS
 # ==========================================
 
-MAILERS = {
-    "default": {
-        "BACKEND": (
-            "django.core.mail.backends.console.EmailBackend"
-        ),
-    },
-}
+# Le projet ne comporte actuellement
+# aucune fonctionnalité d'envoi d'e-mails.
+# En production, aucun mailer n'est activé.
+# Une tentative d'envoi échouera explicitement.
+
+if DEBUG:
+    MAILERS = {
+        "default": {
+            "BACKEND": (
+                "django.core.mail.backends.console.EmailBackend"
+            ),
+        },
+    }
+else:
+    MAILERS = {}
 
 
 # ==========================================
